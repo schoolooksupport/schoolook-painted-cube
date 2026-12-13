@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Окрашенный куб 4 × 4 × 4 — задача на 64 кубика с решением | Schoolook</title>
+<meta name="description" content="Куб покрасили и разрезали на 64 кубика. Сколько жёлтых квадратов получилось? У скольких кубиков окрашены две грани? Интерактивная модель, ответы и разбор.">
+<link rel="canonical" href="https://schoolook.ru/math/painted-cube/">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#101e3e;background:#f8f6f0;font:17px/1.55 system-ui,sans-serif}
+main,header{max-width:980px;margin:auto;padding:0 24px}header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{height:78px;border-bottom:1px solid #d5d7d9}a{color:inherit;text-underline-offset:4px}header a{text-decoration:none;font-size:15px}header a:first-child{font-size:23px;font-weight:850;letter-spacing:-1px}
+header b{color:#e4a300}h1,h2,h3,p{margin:0 0 16px}h1,h2,h3{line-height:1.13;letter-spacing:-.035em}h1{font-size:clamp(34px,6vw,57px)}h2{font-size:clamp(25px,4vw,36px)}h3{font-size:22px}
+.intro{max-width:800px;margin:36px 0 26px}.eyebrow{font-size:13px;font-weight:750;letter-spacing:1.6px;text-transform:uppercase;color:#506083}
+figure{margin:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;background:#101e3e;color:white;border-radius:26px;padding:24px;gap:20px}
+svg{display:block;width:100%;max-height:350px}.control{padding:10px 24px 10px 0}output{color:#ffda65;font-weight:800;font-size:25px}input{width:100%;accent-color:#f5c542;margin:17px 0 22px;cursor:pointer}button{background:#1b305a;color:white;font:inherit;border:1px solid #496085;border-radius:12px;padding:11px 15px;cursor:pointer;text-align:left;width:100%;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px}button[aria-pressed=true]{color:#102043;background:#ffd255;border-color:#ffd255}button strong{font-variant-numeric:tabular-nums}button:focus-visible,input:focus-visible{outline:3px solid #80d5ff;outline-offset:3px}.hint{font-size:14px;color:#cad5eb;margin:7px 0 0}
+article{max-width:740px;margin:38px auto 60px}h2{margin-top:34px}h3{margin-top:26px}.answer{border-left:4px solid #f5c542;padding-left:16px;margin:22px 0}summary{cursor:pointer;font-weight:bold}details{border-block:1px solid #ced2d9;padding:16px 0}details p{margin:10px 0 0}footer{margin-top:32px;display:flex;flex-wrap:wrap;gap:10px}footer a{border-radius:12px;background:#102043;color:white;text-decoration:none;padding:12px 16px;font-weight:650}footer a:first-child{background:#f5c542;color:#102043}
+@media(max-width:680px){header,main{padding:0 16px}header{height:62px}header a{font-size:14px}.intro{margin:24px 0 20px}figure{grid-template-columns:1fr;padding:16px;gap:4px}svg{height:222px}.control{padding:0}button{font-size:16px;padding:9px 12px}.eyebrow{font-size:11px}}
+@media print{header,footer,.control,figure{display:none}body{font-size:12pt;background:white}article{margin:16px 0}h1,h2{font-size:20pt}}
+</style>
+</head>
+<body>
+<header><a href="https://schoolook.ru/">Schoolook<b>.</b></a><a href="https://schoolook.ru/board/">Доска для уроков ↗</a></header>
+<main>
+<section class="intro"><p class="eyebrow">Геометрия · ОГЭ · Задача с разбором</p>
+<h1>Сколько жёлтых квадратов у разрезанного куба?</h1>
+<p>Куб покрасили снаружи жёлтой краской. Каждое ребро разделили на четыре равные части и разрезали куб на 64 одинаковых кубика. Сколько всего маленьких граней окрашено, если разобрать куб?</p></section>
+<figure id="model" hidden>
+<svg viewBox="-172 -162 344 324" role="img" aria-label="Куб в изометрии. Жёлтым показаны выбранные грани"><g id="faces" stroke="#101e3e" stroke-width="2.1" stroke-linejoin="round"></g></svg>
+<div class="control"><div class="row"><label for="n">Кубиков на ребре</label><output id="size" for="n">4</output></div>
+<input type="range" min="2" max="9" value="4" id="n">
+<p class="hint">Нажми на строку, чтобы подсветить квадраты или кубики на модели.</p><div aria-label="Количество кубиков по числу окрашенных граней" role="group">
+<button type="button" aria-pressed="true">Жёлтые квадраты <strong>96</strong></button>
+<button type="button" aria-pressed="false">Три окрашенные грани <strong>8</strong></button>
+<button type="button" aria-pressed="false">Две окрашенные грани <strong>24</strong></button>
+<button type="button" aria-pressed="false">Одна окрашенная грань <strong>24</strong></button>
+</div><p class="hint" id="hint" aria-live="polite"></p></div></figure>
+<noscript><style>#model{display:none}</style></noscript>
+<article>
+<h2>Решение для куба 4 × 4 × 4</h2>
+<p>На одной большой грани получается 4 ряда по 4 квадрата. У куба шесть граней. Новые поверхности на месте разрезов остались белыми.</p>
+<p class="answer"><strong>6 × 4 × 4 = 96 жёлтых квадратов.</strong> У углового кубика сразу три окрашенные грани. Поэтому квадратов больше, чем кубиков.</p>
+<h2>А сколько кубиков с двумя окрашенными гранями?</h2>
+<p>Возьми одно ребро. На нём четыре кубика. Два крайних стоят в углах, у каждого из них окрашены три грани. Между углами остаются два кубика. Таких рёбер двенадцать.</p>
+<p class="answer"><strong>12 × (4 − 2) = 24 кубика.</strong> Если умножить 12 на 4, получится 48. В этом подсчёте каждый из восьми углов участвовал трижды. Вычитаем 8 × 3 и снова получаем 24.</p>
+<h3>Как проверить оба ответа</h3>
+<p>В углах стоят 8 кубиков, на рёбрах между углами ещё 24. В центре каждой грани по 2 × 2 кубика с одной жёлтой стороной, всего 24. Внутри спрятано 2 × 2 × 2 = 8 кубиков без краски.</p>
+<p>Считаем кубики один раз каждый — <strong>8 + 24 + 24 + 8 = 64</strong>. Теперь считаем каждую окрашенную грань — <strong>8 × 3 + 24 × 2 + 24 × 1 = 96</strong>.</p>
+<h2>Попробуй на другом размере</h2>
+<p>Пусть вдоль ребра помещается <i>n</i> кубиков, где <i>n</i> ≥ 2. Всего окрашено 6<i>n</i>² квадратов. Ровно две грани окрашены у 12(<i>n</i> − 2) кубиков, а без краски остаётся (<i>n</i> − 2)³.</p>
+<p>Куб разрезали на 125 одинаковых кубиков. Сколько жёлтых квадратов получилось и сколько кубиков осталось без краски?</p>
+<details><summary>Проверить ответ</summary><p>Так как 5³ = 125, на ребре пять кубиков. Получилось 6 × 25 = 150 окрашенных квадратов. Внутри осталось 3³ = 27 кубиков без краски.</p></details>
+<footer><a href="https://schoolook.ru/trainer/">Ещё задачи ОГЭ и ЕГЭ</a><a href="https://schoolook.ru/dashboard/?src=github_cube#register">Разобрать на доске</a></footer>
+</article></main>
+<script>
+const slider=document.querySelector('#n'), buttons=[...document.querySelectorAll('button')];
+let mode=0;
+function draw(){
+ const n=+slider.value, k=n-2, amounts=[6*n*n,8,12*k,6*k*k];
+ document.querySelector('#size').value=n;
+ buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===mode));b.querySelector('strong').textContent=amounts[i]});
+ const faces=document.querySelector('#faces');
+ faces.replaceChildren();
+ const light=['#ffe98b','#ffd04c','#e7a127'], muted=['#50648a','#354d77','#25385c'];
+ const corners=[[[0,-151],[139,-77],[-139,-77]],[[-139,-77],[0,-3],[-139,75]],[[0,-3],[139,-77],[0,149]]];
+ corners.forEach(([a,b,c],f)=>{
+  const point=(i,j)=>a.map((v,q)=>v+((b[q]-v)*i+(c[q]-v)*j)/n).join(',');
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+   const sides=1+Number(i===0||i===n-1)+Number(j===0||j===n-1);
+   const p=document.createElementNS('http://www.w3.org/2000/svg','polygon');
+   p.setAttribute('points',[point(i,j),point(i+1,j),point(i+1,j+1),point(i,j+1)].join(' '));
+   p.setAttribute('fill',(!mode||4-mode===sides?light:muted)[f]);faces.append(p);
+  }
+ });
+ document.querySelector('#hint').textContent=['6 × '+n+'² = '+amounts[0]+'. Видны три грани из шести.','У куба восемь углов при любом размере.','12 × '+k+' = '+amounts[2]+'. Углы исключены.','6 × '+k+'² = '+amounts[3]+'. Считаем середины граней.'][mode];
+}
+slider.oninput=draw;buttons.forEach((b,i)=>b.onclick=()=>{mode=i;draw()});
+draw();document.querySelector('#model').hidden=false;
+</script></body></html>
